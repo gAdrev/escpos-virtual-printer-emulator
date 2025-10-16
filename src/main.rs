@@ -12,7 +12,7 @@ async fn main() -> Result<(), eframe::Error> {
         .with_max_level(Level::INFO)
         .init();
 
-    info!("🚀 Starting ESC/POS Emulator...");
+    info!("Starting ESC/POS Emulator...");
 
     // Create shared emulator state
     let emulator_state = Arc::new(Mutex::new(EmulatorState::new()));
@@ -21,11 +21,11 @@ async fn main() -> Result<(), eframe::Error> {
     let server_state = emulator_state.clone();
     tokio::spawn(async move {
         if let Err(e) = server::start_server(server_state).await {
-            eprintln!("❌ Server error: {}", e);
+            eprintln!("Server error: {}", e);
         }
     });
 
-    info!("✅ Emulator initialized successfully");
+    info!("Emulator initialized successfully");
 
     // Launch GUI
     let options = eframe::NativeOptions::default();

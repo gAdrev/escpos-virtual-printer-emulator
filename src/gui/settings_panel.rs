@@ -85,14 +85,14 @@ impl SettingsPanel {
             Ok(output) => {
                 if output.status.success() {
                     let stdout = String::from_utf8_lossy(&output.stdout);
-                    println!("✅ {}", stdout);
+                    println!("OK {}", stdout);
                 } else {
                     let stderr = String::from_utf8_lossy(&output.stderr);
-                    println!("❌ Error: {}", stderr);
+                    println!("Error: {}", stderr);
                 }
             }
             Err(e) => {
-                println!("❌ Cannot execute printer installation: {}", e);
+                println!("Cannot execute printer installation: {}", e);
             }
         }
     }
@@ -117,14 +117,14 @@ impl SettingsPanel {
             Ok(output) => {
                 if output.status.success() {
                     let stdout = String::from_utf8_lossy(&output.stdout);
-                    println!("ℹ️  {}", stdout);
+                    println!("{}", stdout);
                 } else {
                     let stderr = String::from_utf8_lossy(&output.stderr);
-                    println!("ℹ️  {}", stderr);
+                    println!("{}", stderr);
                 }
             }
             Err(e) => {
-                println!("ℹ️  Linux installation attempted: {}", e);
+                println!("Linux installation attempted: {}", e);
             }
         }
     }
@@ -144,14 +144,14 @@ impl SettingsPanel {
             Ok(output) => {
                 if output.status.success() {
                     let stdout = String::from_utf8_lossy(&output.stdout);
-                    println!("✅ {}", stdout);
+                    println!("{}", stdout);
                 } else {
                     let stderr = String::from_utf8_lossy(&output.stderr);
-                    println!("❌ Error: {}", stderr);
+                    println!("Error: {}", stderr);
                 }
             }
             Err(e) => {
-                println!("❌ Cannot execute printer uninstallation: {}", e);
+                println!("Cannot execute printer uninstallation: {}", e);
             }
         }
     }
@@ -170,15 +170,15 @@ impl SettingsPanel {
                 if output.status.success() {
                     let stdout = String::from_utf8_lossy(&output.stdout);
                     if stdout.trim().is_empty() {
-                        println!("ℹ️  Virtual printer not installed");
+                        println!("Virtual printer not installed");
                     } else {
-                        println!("✅ Virtual printer installed:");
+                        println!("Virtual printer installed:");
                         println!("{}", stdout);
                     }
                 }
             }
             Err(e) => {
-                println!("❌ Cannot check status: {}", e);
+                println!("Cannot check status: {}", e);
             }
         }
     }
@@ -197,16 +197,16 @@ impl SettingsPanel {
                 if output.status.success() {
                     let stdout = String::from_utf8_lossy(&output.stdout);
                     if stdout.contains("True") {
-                        println!("✅ Connection to port 9100 successful");
+                        println!("Connection to port 9100 successful");
                     } else {
-                        println!("❌ Connection to port 9100 failed");
+                        println!("Connection to port 9100 failed");
                     }
                 } else {
-                    println!("❌ Cannot test connection");
+                    println!("Cannot test connection");
                 }
             }
             Err(e) => {
-                println!("❌ Cannot test connection: {}", e);
+                println!("Cannot test connection: {}", e);
             }
         }
     }
